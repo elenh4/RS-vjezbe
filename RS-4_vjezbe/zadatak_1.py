@@ -23,6 +23,8 @@ async def main():
     rezultati = await asyncio.gather(
         *(posalji_zahtjev(k, t) for k, t in zahtjevi)
     )
+    print(f"Ukupno: {time.perf_counter() - pocetak:.2f} ")
+    print(f"Lista koju vraća gather(): {rezultati}")
 
 
 asyncio.run(main())
